@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KeyS1fz8esP38AkDMUMfyvwTs5g5Hg+98Htb3TVUPGo=' https://cdn.jsdelivr.net/npm/htm@3.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/ https://cdn.jsdelivr.net/npm/tesseract.js-core@7.0.0/ https://cdn.jsdelivr.net/npm/@tesseract.js-data/eng@1.0.0/ 'wasm-unsafe-eval'; style-src 'sha256-gBVsXboh0thPNByfrw/xzeqAvn4EwEdb7YOnfey5zMM=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://cdn.jsdelivr.net/npm/htm@3.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/ https://cdn.jsdelivr.net/npm/tesseract.js-core@7.0.0/ https://cdn.jsdelivr.net/npm/@tesseract.js-data/eng@1.0.0/; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
-<meta name="hazenpad-versie" content="1772616dc2">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-f0T73xeKtScu4dlzw0tGawr+m9lopTsa36n9mXPr2zM=' https://cdn.jsdelivr.net/npm/htm@3.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/ https://cdn.jsdelivr.net/npm/tesseract.js-core@7.0.0/ https://cdn.jsdelivr.net/npm/@tesseract.js-data/eng@1.0.0/ 'wasm-unsafe-eval'; style-src 'sha256-gBVsXboh0thPNByfrw/xzeqAvn4EwEdb7YOnfey5zMM=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://cdn.jsdelivr.net/npm/htm@3.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/ https://cdn.jsdelivr.net/npm/tesseract.js-core@7.0.0/ https://cdn.jsdelivr.net/npm/@tesseract.js-data/eng@1.0.0/; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="hazenpad-versie" content="d98903460f">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Jouw hardloopschema, van de eerste kilometer tot de marathon. Gratis, zonder account.">
@@ -8703,8 +8703,10 @@ Zet eronder: ‘Kopieer dit antwoord en plak het in Hazenpad bij Sjaak. Er veran
       S.pijn ? `Maar eerst je ${waarPijn(S.pijn)}: ${klein(zinnen(pijnRegel(S.pijn), 1))}` : S.zacht ? 'Zo hard lopen wacht tot je arts het goedvindt.' : S.rust ? 'Zo hard lopen wacht tot je weer gewoon loopt.' : S.v ? `Met je vorm van nu reken ik op ${nuMarge(S, km)}.` : 'Hoe hard jij nu loopt, weet ik nog niet.',
       S.t ? `In je gewone trainingen loop je rustiger: voor jou is rustig ${plafond(S)} of langzamer.` : 'In je gewone trainingen loop je rustiger, zo dat je hele zinnen kunt praten.'], bewijs: null, doe: S.pijn ? naarNietFit(S, 'pijn') : null };
   }, { verder: ['haalbaar', 'kan-nu', 'rustig-hoe'] });
-  zet(null, 'aanpassen', S => S.o.deel === 'agenda' ? 'Kun je me een seintje sturen?' : 'Waar pas ik iets aan?', S => S.o.deel === 'agenda' ? {
+  zet(null, 'aanpassen', S => S.o.deel === 'agenda' ? 'Kun je me een seintje sturen?' : S.o.deel === 'herstart' ? 'Hoe begin ik opnieuw?' : 'Waar pas ik iets aan?', S => S.o.deel === 'agenda' ? {
     tekst: ['Zelf een bericht sturen kan ik niet.', S.plan ? 'Wel zet je je trainingen in de agenda van je telefoon. Dan krijg je daar de avond ervoor een seintje.' : 'Heb je straks een schema, dan zet je de trainingen in de agenda van je telefoon.'], bewijs: null, doe: S.plan ? { label: 'In mijn agenda zetten', blad: 'agenda', props: {} } : null,
+  } : S.o.deel === 'herstart' ? {
+    tekst: S.p ? ['Dat kan altijd, en je kiest zelf hoe ver je teruggaat.', 'Met een nieuw doel of een nieuw schema blijft staan wat je liep. Met ‘Alles wissen’ is alles weg, ook je lopen.'] : ['Je staat al aan het begin. Vul in wie je bent, dan maken we je schema.'], bewijs: null, doe: S.p ? { label: 'Opnieuw beginnen', blad: 'herstart', props: {} } : null,
   } : S.o.deel === 'loop' ? {
     tekst: ['Open de loop in je logboek, bij Voortgang.', 'Onderaan kies je bewerken of verwijderen, en daarna rekent je schema met de goede cijfers.'], bewijs: null, doe: S.laatste ? { label: 'Laatste loop openen', blad: 'run', props: { id: S.laatste.id } } : naarLoggen,
   } : {
@@ -8928,7 +8930,7 @@ Zet eronder: ‘Kopieer dit antwoord en plak het in Hazenpad bij Sjaak. Er veran
     pijnstiller: [[/\b(?:pijnstillers?|ibuprofen|paracetamol|diclofenac|naproxen|advil|voltaren|aspirine|pil|pillen|pilletje)\b/, 9]],
     zwanger: [[/\bzwanger\b/, 9]],
     sneller: [[/\bwanneer (?:mag|kan|ga|moet) ik (?:\w+ ){0,3}(?:sneller|harder)\b/, 13], [/\bhoe (?:word|kan|kom|ga|loop|ren) ik (?:\w+ ){0,3}(?:sneller|harder)\b|\b(?:sneller|harder) (?:worden|leren|gaan lopen)\b|\b(?:wil|zou) (?:ik )?(?:\w+ )?(?:sneller|harder)\b|\bmijn (?:tijd|tempo|pr) (?:\w+ )?(?:verbeteren|omlaag|omhoog|naar beneden)\b|\btips?(?: \w+){0,3} (?:sneller|harder)\b/, 9]],
-    aanpassen: [[/\b(?:herinner\w*|melding\w*|notificatie\w*|agenda|seintje|(?:stuur|krijg) (?:je |ik )?(?:me |mij )?(?:\w+ )?bericht\w*)\b/, 9], [/\b(?:schema|doel|plan|programma)\b(?: \w+){0,3} (?:aanpassen|veranderen|wijzigen|verlagen|verhogen|opnieuw|resetten|overdoen)\b|\b(?:verander|wijzig|reset) ik\b(?: \w+){0,3} (?:schema|doel|plan|programma|app|loopdagen)\b|\bpas ik\b(?: \w+){0,4} aan\b|\b(?:ander|nieuw) (?:schema|doel|plan|programma)\b|\bopnieuw beginnen\b|\b(?:dag|keer) minder\b|\bminder (?:vaak|dagen)\b|\bvan doel veranderen\b/, 8], [/\b(?:verkeerd|fout) (?:ingevuld|ingevoerd|doorgegeven|gelogd)\b|\b(?:verwijder|wis|bewerk|verander|wijzig)\w* (?:\w+ ){0,3}(?:loop|run|training|tijd|afstand)\b|\b(?:loop|run|training) (?:\w+ )?(?:verwijderen|wissen|bewerken|corrigeren)\b/, 9]],
+    aanpassen: [[/\b(?:herinner\w*|melding\w*|notificatie\w*|agenda|seintje|(?:stuur|krijg) (?:je |ik )?(?:me |mij )?(?:\w+ )?bericht\w*)\b/, 9], [/\b(?:schema|doel|plan|programma)\b(?: \w+){0,3} (?:aanpassen|veranderen|wijzigen|verlagen|verhogen|opnieuw|resetten|overdoen)\b|\b(?:verander|wijzig|reset) ik\b(?: \w+){0,3} (?:schema|doel|plan|programma|app|loopdagen)\b|\bpas ik\b(?: \w+){0,4} aan\b|\b(?:ander|nieuw) (?:schema|doel|plan|programma)\b|\bopnieuw beginnen\b|\bbegin ik (?:\w+ )?opnieuw\b|\bhelemaal opnieuw\b|\b(?:wis|reset) (?:alles|de app|hazenpad)\b|\b(?:alles|de app|hazenpad|(?:mijn|alle) gegevens) (?:\w+ ){0,2}(?:wissen|resetten|verwijderen)\b|\b(?:dag|keer) minder\b|\bminder (?:vaak|dagen)\b|\bvan doel veranderen\b/, 8], [/\b(?:verkeerd|fout) (?:ingevuld|ingevoerd|doorgegeven|gelogd)\b|\b(?:verwijder|wis|bewerk|verander|wijzig)\w* (?:\w+ ){0,3}(?:loop|run|training|tijd|afstand)\b|\b(?:loop|run|training) (?:\w+ )?(?:verwijderen|wissen|bewerken|corrigeren)\b/, 9]],
     'te-zwaar': [[/\bmaak (?:het|hem) (?:\w+ ){0,2}(?:makkelijker|lichter|zwaarder|moeilijker|pittiger)\b/, 7], [/\b(?:schema|trainingen|programma|plan) (?:\w+ ){0,3}(?:zwaar|licht|makkelijk|moeilijk|pittig|pittiger|intensief|makkelijker|lichter|zwaarder|moeilijker|saai)\b|\b(?:zwaarder|lichter|makkelijker|pittiger|moeilijker) (?:schema|programma|plan)\b|\b(?:te zwaar|te makkelijk|te licht|te moeilijk) voor (?:mij|me|mijn)\b/, 7]],
     rustdag: [[/\b(?:48|72) uur\b/, 6], [/\b(?:hoeveel|genoeg|dag|dagen) rust\b|\brust ?dag(?:en)?\b|\brust (?:tussen|ertussen)\b|\b(?:2|twee|3|drie|paar|meerdere) (?:dagen|dgn) (?:achter elkaar|na elkaar|op rij|achtereen|achter mekaar)\b(?! (?:gemist|niet))/, 7]],
     zwaarte: [[/\b(?:wat (?:is|betekent)|hoe voelt) (?:een )?(?:gevoel|cijfer|zwaarte) (?:van )?(?:[1-9]|10)\b/, 9], [/\brpe\b|\bzwaarte\b|\b(?:cijfer|gevoel|schaal)\b(?: \w+){0,3} (?:1|een|0) (?:tot|t m|tm|tot en met) (?:de )?(?:10|tien)\b/, 7]],
@@ -9067,7 +9069,7 @@ Zet eronder: ‘Kopieer dit antwoord en plak het in Hazenpad bij Sjaak. Er veran
       if (a.id === 'zones') o.zone = +/\bz(?:one)? ?([1-5])\b/.exec(t)?.[1] || null;
       if (a.id === 'zwaarte') o.cijfer = +/\b(?:gevoel|cijfer|zwaarte|rpe) (?:van )?(10|[1-9])\b(?! (?:tot|t m|tm))/.exec(t)?.[1] || null;
       if (a.id === 'verplaatsen') o.naar = naarDag(t);
-      if (a.id === 'aanpassen') o.deel = /\b(?:herinner\w*|melding\w*|notificatie\w*|agenda|seintje|bericht\w*)\b/.test(t) ? 'agenda' : /\b(?:ingevuld|ingevoerd|doorgegeven|gelogd|verwijder\w*|wis\w*|bewerk\w*|corrigeren)\b/.test(t) ? 'loop' : /\bdoel\b/.test(t) ? 'doel' : /\b(?:dag|dagen|loopdagen|keer|vaak)\b/.test(t) ? 'dagen' : null;
+      if (a.id === 'aanpassen') o.deel = /\b(?:herinner\w*|melding\w*|notificatie\w*|agenda|seintje|bericht\w*)\b/.test(t) ? 'agenda' : /\bopnieuw beginnen\b|\bbegin ik (?:\w+ )?opnieuw\b|\bhelemaal opnieuw\b|\breset\w*\b|\b(?:alles|de app|hazenpad|gegevens)\b.*\b(?:wis\w*|verwijder\w*)\b|\bwis (?:alles|de app|hazenpad)\b/.test(t) ? 'herstart' : /\b(?:ingevuld|ingevoerd|doorgegeven|gelogd|verwijder\w*|wis\w*|bewerk\w*|corrigeren)\b/.test(t) ? 'loop' : /\bdoel\b/.test(t) ? 'doel' : /\b(?:dag|dagen|loopdagen|keer|vaak)\b/.test(t) ? 'dagen' : null;
       // Eten rond de wedstrijd gaat over de wedstrijd, niet over de langste training van deze week.
       const race = a.id === 'eten' && /\b(?:wedstrijd\w*|race)\b/.test(t) && kijk(staat).eind; if (race) Object.assign(o, { sessieId: race.id, los: true });
       const uit = klaar(a.id, o);
@@ -11835,8 +11837,8 @@ Zet eronder: ‘Kopieer dit antwoord en plak het in Hazenpad bij Sjaak. Er veran
       <section class="pf-groep"><h3>Hazenpad</h3>
         <${Rij} titel="Bewaren en back-up" sub=${`${opslagZin(staat)[0]}${laatst ? `, back-up van ${K.mooieDatum(laatst)}` : ''}`} onClick=${() => open('backup')}/>
         ${plek() === 'web' && HP.thuis.advies() && html`<${Rij} titel="Op je beginscherm" sub="Dan opent hij als app" onClick=${() => open('beginscherm')}/>`}
-        <${Rij} titel="Geef Hazenpad door" sub="Gratis, voor wie ook wil lopen" onClick=${() => open('delen')}/><${Rij} titel="Over Hazenpad" sub="Hoe het rekent, en waar het vandaan komt" onClick=${() => open('over')}/></section>
-      <${Knop} soort="tekst" onClick=${() => open('wissen')}>Alles wissen<//><//>`;
+        <${Rij} titel="Geef Hazenpad door" sub="Gratis, voor wie ook wil lopen" onClick=${() => open('delen')}/><${Rij} titel="Over Hazenpad" sub="Hoe het rekent, en waar het vandaan komt" onClick=${() => open('over')}/>
+        <${Rij} titel="Opnieuw beginnen" sub="Nieuw schema, of alles wissen" onClick=${() => open('herstart')}/></section><//>`;
   }
 
   const nieuwePauze = uit => !!uit.plan.pauze && uit.plan.pauze.soort !== uit.was?.pauze?.soort, stopt = uit => !uit.plan.weken.length || nieuwePauze(uit);
@@ -11935,10 +11937,20 @@ Zet eronder: ‘Kopieer dit antwoord en plak het in Hazenpad bij Sjaak. Er veran
         : html`<${Veld} label="Plak hier je back-up" regels=${5} waarde=${tekst} zet=${t => { zetFout(null); zet(t) }} fout=${fout || b?.fout} spellcheck="false"/><label class="knop stil pf-bestand"><input type="file" class="alleen-lezer" onChange=${uitBestand}/>Kies een bestand</label>`}</div><//>`;
   };
 
+  // ---------- opnieuw beginnen ----------
+  /** Eén plek voor elk nieuw begin. Alleen de laatste keuze gooit iets weg, en die vraagt het eerst nog eens. */
+  HP.bladen.herstart = () => {
+    const s = useStaat(), n = s.runs.length, rij = (titel, sub, doe) => html`<${Rij} titel=${titel} sub=${sub} onClick=${doe}/>`;
+    return html`<${Blad} titel="Opnieuw beginnen">${s.profiel && n > 0 && html`<p>${n === 1 ? 'Je loop blijft' : `Je ${n} lopen blijven`} staan, behalve als je alles wist.</p>`}<section class="pf-groep">
+      ${s.profiel && rij('Nieuw doel', 'Andere afstand, tijd of datum', () => open('profiel', { deel: 'doel' }))}
+      ${s.plan?.weken?.length > 0 && rij('Zelfde doel, nieuw schema', 'Vanaf vandaag, met je vorm van nu', () => open('opnieuw'))}
+      ${rij('Alles wissen', 'Terug naar het allereerste scherm', () => open('wissen'))}</section><//>`;
+  };
+
   // ---------- wissen ----------
   HP.bladen.wissen = () => {
     const s = useStaat(), n = s.runs.length;
-    const doe = () => { sluit(true); HP.opslag.wis(); for (const x of ['concept', 'backup']) try { localStorage.removeItem(`hazenpad:${x}`) } catch {} toon('Alles is gewist.') };
+    const doe = () => { sluit(true); HP.opslag.wis(); for (const x of ['concept', 'backup']) try { localStorage.removeItem(`hazenpad:${x}`) } catch {} }; // het startscherm zegt genoeg; een melding zou over de knop Begin vallen
     return html`<${Blad} titel="Alles wissen?" voet=${html`<div class="knoppen"><${Knop} soort="gevaar" onClick=${doe}>Wis alles<//><${Knop} soort="stil" onClick=${() => sluit()}>Toch niet<//></div>`}><div class="pf-deel">
       <p class="ik-groot">Je profiel, je schema en ${n === 1 ? 'je loop' : n ? `je ${n} lopen` : 'al je lopen'} verdwijnen${s.meta.opslag === 'artifact' ? ', op al je toestellen' : ''}. Dat kun je niet terugdraaien.</p><p>Wil je later verder? Bewaar dan eerst een back-up.</p><${KopieerBackup} soort="stil"/></div><//>`;
   };
@@ -12846,7 +12858,7 @@ Zet eronder: ‘Kopieer dit antwoord en plak het in Hazenpad bij Sjaak. Er veran
       ${!leeg && html`<section><h3>Nu even</h3>${pz && rij('speel', 'Weer beginnen', `Staat stil sinds ${K.mooieDatum(pz.sinds)}`, 'hervatten')}${rij('hart', 'Ik ben niet fit', 'Ziek, pijn, moe of geen tijd', 'nietfit')}${rij('vandaag', 'Ik ga op vakantie', null, 'vakantie')}</section>`}
       <section><h3>Mijn week</h3>${rij('kalender', 'Dagen en hoe vaak', `${dagen.length}x per week: ${dagen.join(', ')}`, 'profiel', { deel: 'dagen' })}${rij('gewicht', 'Zwaarte', grootBegin(p.zwaarte || 'normaal'), 'profiel', { deel: 'zwaarte' })}</section>
       <section><h3>Mijn doel</h3>${rij('schema', 'Doel of datum', `${doelDelen(p.doel).join(' ')}${leeg ? '' : `, ${K.mooieDatum(plan.eind)}`}`, 'profiel', { deel: 'doel' })}${!leeg && rij('klok', 'Wedstrijd tussendoor', null, 'tussenwedstrijd')}</section>
-      <section><h3>Mijn schema</h3>${!leeg && rij('bestand', 'Zet in mijn agenda', null, 'agenda')}${laatst && rij('wissel', 'Wat er veranderde', `Laatst op ${K.mooieDatum(laatst.datum)}`, 'wijzigingen')}${!leeg && rij('opnieuw', 'Opnieuw maken', null, 'opnieuw')}</section></div><//>`;
+      <section><h3>Mijn schema</h3>${!leeg && rij('bestand', 'Zet in mijn agenda', null, 'agenda')}${laatst && rij('wissel', 'Wat er veranderde', `Laatst op ${K.mooieDatum(laatst.datum)}`, 'wijzigingen')}${rij('opnieuw', 'Opnieuw beginnen', 'Nieuw schema, of alles wissen', 'herstart')}</section></div><//>`;
   };
 
   /** Alles blijft rustig tot de arts meer goedvindt. Bij een zwangerschap verandert akkoord daar niets aan. */
