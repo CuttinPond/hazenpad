@@ -1,7 +1,7 @@
 /* sw.js: Hazenpad zonder internet. build.mjs vult versie en adressen in.
    In de cache komen alleen de pagina zelf, de iconen, de bibliotheken en de lettertypen.
    Gegevens van de loper komen hier nooit: die staan in localStorage en gaan niet over het net. */
-const VERSIE = '527b920e28';
+const VERSIE = 'f1d3eb6c0c';
 const SCHIL = ['./', 'manifest.webmanifest', 'iconen/icoon-180.png', 'iconen/icoon-192.png', 'iconen/icoon-512.png', 'iconen/icoon-512-maskable.png'].map(p => new URL(p, self.registration.scope).href);
 const NODIG = ["https://cdn.jsdelivr.net/npm/htm@3.1.1/preact/standalone.umd.js"];        // zonder deze bibliotheek start de app niet
 const PAKKETTEN = ["https://cdn.jsdelivr.net/npm/htm@3.1.1/","https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/","https://cdn.jsdelivr.net/npm/tesseract.js-core@7.0.0/","https://cdn.jsdelivr.net/npm/@tesseract.js-data/eng@1.0.0/"]; // vaste versies, veranderen nooit

@@ -7,7 +7,7 @@ Gratis hardloopapp met een schema dat met je meebeweegt, en coach Sjaak de Haas.
 - Voor je eerste vijf minuten tot en met een marathon.
 - Elke training zegt wat je doet, hoe lang, in welk tempo en waar je op let.
 - Vul je loop zelf in, of gebruik een foto of een bestand van je horloge. Daarna past het schema zich aan.
-- Liep je al? Haal je lopen van het laatste half jaar op uit Gezondheid of Strava, met één bestand dat je zelf kiest.
+- Liep je al? Haal al je jaren op uit Gezondheid of Strava, met één bestand dat je zelf kiest. Uit Gezondheid komen ook je hartslag, slaap, conditie en stappen mee. Dat bestand blijft op je toestel.
 - Je kiest zelf in welke week je begint. Komt er iets tussen, dan schuif je het op of begin je opnieuw.
 - Geen account en geen kosten. Je gegevens blijven in je eigen browser.
 
